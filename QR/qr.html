@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Business Card QR</title>
+
+<style>
+
+body{
+    background:#e9e9e9;
+    font-family:Arial, sans-serif;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+}
+
+
+/* QR */
+.qr{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    border:1px solid rgb(0, 0, 0);
+    padding:6px;
+    border-radius:10px;
+    margin: 0 auto;
+    background-color: #fff;
+}
+
+#qrcode canvas,
+#qrcode img{
+    width:120px !important;
+    height:120px !important;
+}
+
+/* PRINT */
+@media print{
+    body{
+        background:#fff;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+
+
+        <div class="qr">
+            <div id="qrcode"></div>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<script>
+new QRCode(document.getElementById("qrcode"), {
+    text: "https://javier-cano-hub.up.railway.app/",
+    width: 120,
+    height: 120,
+    correctLevel: QRCode.CorrectLevel.H
+});
+</script>
+
+</body>
+</html>
